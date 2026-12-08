@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>แนะนำตัว</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #242a26;
+      background: #fff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #fff;
+    }
+
+    main {
+      width: min(100%, 560px);
+      padding: clamp(28px, 7vw, 56px);
+      border: 1px solid #e8ece9;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 18px 55px rgb(28 54 38 / 8%);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #16834a;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 3rem);
+      line-height: 1.2;
+    }
+
+    .intro {
+      margin: 14px 0 30px;
+      color: #68716b;
+      line-height: 1.7;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 650;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 160px;
+      resize: vertical;
+      padding: 14px 16px;
+      border: 1px solid #dce3de;
+      border-radius: 12px;
+      color: #242a26;
+      background: #fff;
+      font: inherit;
+      line-height: 1.6;
+    }
+
+    textarea:focus {
+      border-color: #16834a;
+      outline: 3px solid rgb(22 131 74 / 15%);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 12px;
+      color: #fff;
+      background: #16834a;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    button:hover {
+      background: #116b3c;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgb(22 131 74 / 30%);
+      outline-offset: 3px;
+    }
+
+    #result {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #f3f8f4;
+    }
+
+    #result[hidden] {
+      display: none;
+    }
+
+    #result h2 {
+      margin: 0 0 8px;
+      color: #16834a;
+      font-size: 1rem;
+    }
+
+    #submitted-text {
+      margin: 0;
+      overflow-wrap: anywhere;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">ยินดีที่ได้รู้จัก</p>
+    <h1>แนะนำตัว</h1>
+    <p class="intro">เขียนข้อความสั้น ๆ เพื่อบอกให้ทุกคนรู้จักคุณมากขึ้น</p>
+
+    <form id="intro-form">
+      <label for="intro-text">ข้อความแนะนำตัว</label>
+      <textarea id="intro-text" name="intro" placeholder="สวัสดีค่ะ/ครับ ฉันชื่อ..." required></textarea>
+      <button type="submit">ส่งข้อความ</button>
+    </form>
+
+    <section id="result" aria-live="polite" hidden>
+      <h2>ข้อความของคุณ</h2>
+      <p id="submitted-text"></p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.querySelector("#intro-form");
+    const input = document.querySelector("#intro-text");
+    const result = document.querySelector("#result");
+    const submittedText = document.querySelector("#submitted-text");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      submittedText.textContent = input.value.trim();
+      result.hidden = false;
+    });
+  </script>
+</body>
+</html>
